@@ -1,4 +1,12 @@
 import { useState, type CSSProperties } from 'react';
+import photo1 from './assets/photo_1.JPEG?url';
+import photo2 from './assets/photo_2.jpg?url';
+import photo3 from './assets/photo_3.jpg?url';
+import photo4 from './assets/photo_4.PNG?url';
+import photo5 from './assets/photo_5.JPEG?url';
+import photo6 from './assets/photo_6.jpg?url';
+import photo7 from './assets/photo_7.JPEG?url';
+import photo8 from './assets/photo_8.JPEG?url';
 import './App.scss';
 
 type MemoryStyle = CSSProperties & {
@@ -11,7 +19,7 @@ type MemoryStyle = CSSProperties & {
 
 const memories = [
   {
-    src: 'src/assets/photo_1.JPEG',
+    src: photo1,
     caption: 'Our first photo',
     x: 20,
     y: 32,
@@ -19,7 +27,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_2.jpg',
+    src: photo2,
     caption: 'First time at the Meadows',
     x: 40,
     y: 35,
@@ -27,7 +35,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_3.jpg',
+    src: photo3,
     caption: 'Cuties at Leatherdykes',
     x: 60,
     y: 35,
@@ -35,7 +43,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_4.png',
+    src: photo4,
     caption: 'Photobooth Adventure',
     x: 80,
     y: 32,
@@ -43,7 +51,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_5.JPEG',
+    src: photo5,
     caption: 'A Day out at the Museum',
     x: 20,
     y: 59,
@@ -51,7 +59,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_6.jpg',
+    src: photo6,
     caption: 'Clubbing Cuties',
     x: 40,
     y: 62,
@@ -59,7 +67,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_7.JPEG',
+    src: photo7,
     caption: 'My Favourite Photo',
     x: 60,
     y: 62,
@@ -67,7 +75,7 @@ const memories = [
     hue: 0,
   },
   {
-    src: 'src/assets/photo_8.JPEG',
+    src: photo8,
     caption: 'The Calm before the Ferris Wheel',
     x: 80,
     y: 59,

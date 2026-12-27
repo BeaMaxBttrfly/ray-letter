@@ -18,16 +18,22 @@ Vite configuration or separate Sass command is needed.
 
 ## Add your photos
 
-The eight cards currently use a local illustrated placeholder, not personal
-photos. Add compressed WebP or JPEG photos to `src/assets`, import them in
-`src/App.tsx`, and replace each `memories` entry's `src` and `caption`:
+The eight cards use photos in `src/assets`. To replace a photo, add a
+compressed WebP or JPEG image there, import it in `src/App.tsx`, and update the
+corresponding `memories` entry's `src` and `caption`:
 
 ```tsx
-import photo01 from './assets/photo-01.webp'
+import photo01 from './assets/photo-01.webp?url'
 
 // In the memories array:
 { src: photo01, caption: 'Our first adventure', x: 20, y: 32, tilt: -9, hue: 0 },
 ```
+
+Import paths must match the filenames exactly, including capitalization. Import
+the files using `?url` instead of literal `src/assets/...` strings so Vite
+includes them in the production build, including files with uppercase
+extensions. Commit the photo files as well as the imports before deploying
+from Git.
 
 Set **all `hue` values to `0`** for real photos: the color variations are only
 for the placeholders. Captions also provide each image's accessible description;
@@ -50,3 +56,5 @@ the photos need to stay private.
 Page pointed at the running Vite site. It checks centering, hover lift, opening,
 repeated clicks, both curved rows, keyboard activation, reduced motion, and
 mobile photo bounds. No browser-testing dependencies are added to this template.
+`verifyMemoryImagesLoad(page)` checks that all eight images decode; run it
+against `npm run preview` after building to verify production assets.

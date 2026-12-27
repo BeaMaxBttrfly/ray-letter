@@ -1,4 +1,22 @@
 // Run with a Playwright Page pointed at the Vite app.
+export async function verifyMemoryImagesLoad(page) {
+  await page.reload()
+  await page.getByRole('button', { name: 'Open your envelope' }).click()
+  const images = await page.locator('.memory img').evaluateAll(async (elements) =>
+    Promise.all(elements.map(async (image) => {
+      try {
+        await image.decode()
+        return image.naturalWidth > 0
+      } catch {
+        return false
+      }
+    })),
+  )
+  if (images.length !== 8 || images.some((loaded) => !loaded)) {
+    throw new Error(`Expected eight decodable memory images; loaded ${images.filter(Boolean).length} of ${images.length}`)
+  }
+}
+
 export async function verifyMemoryColors(page) {
   await page.reload()
   await page.getByRole('button', { name: 'Open your envelope' }).click()
