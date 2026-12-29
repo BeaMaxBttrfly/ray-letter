@@ -7,6 +7,7 @@ import photo5 from './assets/photo_5.JPEG?url';
 import photo6 from './assets/photo_6.jpg?url';
 import photo7 from './assets/photo_7.JPEG?url';
 import photo8 from './assets/photo_8.JPEG?url';
+import SecretPage from './SecretPage.tsx';
 import './App.scss';
 
 type MemoryStyle = CSSProperties & {
@@ -169,6 +170,8 @@ function App() {
           {!isOpen && <span>click to open</span>}
         </p>
       </section>
+
+      {isOpen && <SecretPage />}
 
       <footer className='page-footer'>
         <span aria-hidden='true'>♡</span>
