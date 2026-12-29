@@ -73,8 +73,8 @@ repository is public: never commit the question, answer, photos or tokens.**
    filename order. Keep the originals outside this project folder.
 3. Under **Settings > Environment Variables**, add `SECRET_QUESTION` and
    `SECRET_ANSWERS`. Separate accepted answers with `|`, for example
-   `first answer|another spelling`. Capitals, accents, punctuation and extra
-   spaces are ignored.
+   `first answer|another spelling`. Capitals, accents, punctuation and spaces
+   are ignored.
 4. **Redeploy.** Changes to these variables need a new deployment.
 5. Under **Firewall**, add a rule: request path equals `/api/unlock` and method
    equals `POST`, action **Rate Limit**, 5 requests per 60 seconds by IP.

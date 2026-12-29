@@ -33,6 +33,15 @@ test('forgiving match returns signed images in name order', async () => {
   }
 })
 
+test('hyphens and spaces never decide a match', async () => {
+  for (const configured of ['Anne-Marie', 'Anne Marie', 'Annemarie']) {
+    const { post } = setup({ env: { ...env, SECRET_ANSWERS: configured } })
+    for (const value of ['Anne-Marie', 'anne marie', 'Annemarie']) {
+      assert.equal((await post(answer(value))).status, 200, `${value} for ${configured}`)
+    }
+  }
+})
+
 test('wrong or blank answers never touch the photos', async () => {
   for (const value of ['nope', '', '   ', '?!']) {
     const { post, listed } = setup()

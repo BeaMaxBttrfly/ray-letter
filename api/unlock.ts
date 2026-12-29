@@ -14,15 +14,12 @@ type Dependencies = {
 const reply = (body: object, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 
-// Phones like to add capitals, curly apostrophes and punctuation.
+// Only letters and numbers count: phones like to add capitals, spaces and punctuation.
 const normalise = (text: string) =>
   text
     .normalize('NFKD')
-    .replace(/\p{M}/gu, '')
     .toLowerCase()
-    .replace(/['’‘]/g, '')
-    .replace(/[^\p{L}\p{N}]+/gu, ' ')
-    .trim()
+    .replace(/[^\p{L}\p{N}]+/gu, '')
 
 export function createUnlockHandlers({ env, listPhotos, signUrl }: Dependencies) {
   const settings = () => {
