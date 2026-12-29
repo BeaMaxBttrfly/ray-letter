@@ -10,6 +10,10 @@ preferences reveal the greeting and cards without animation.
 - `npm start` starts Vite.
 - `npm run build` type-checks and creates the production site in `dist`.
 - `npm run lint` checks the source.
+- `npm test` checks the secret page's server function.
+
+GitHub Actions runs the tests, lint and build on pull requests and pushes to
+`master`. The browser checks are not included.
 
 Styles are authored in SCSS: `src/index.scss` contains global styles and
 `src/App.scss` contains the envelope scene, animations, and responsive rules.
