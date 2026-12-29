@@ -50,7 +50,48 @@ redeploying. Images shipped with a public site are publicly downloadable:
 an unlisted URL is not privacy protection. Use access-controlled hosting if
 the photos need to stay private.
 
+## Secret page
+
+Once the envelope is open, `A secret, just for Ray` asks a question. The right
+answer shows a private photo gallery. `api/unlock.ts` runs on Vercel, so the
+answer and photos are never in this repository or the built site. **This
+repository is public: never commit the question, answer, photos or tokens.**
+
+### Set it up in Vercel
+
+1. In the project's **Storage** tab, create a Blob store with **Private** access
+   and connect it to the project.
+2. Upload photos so their paths start with `secret/`, using the dashboard or:
+
+   ```sh
+   npx vercel link
+   npx vercel env pull
+   npx vercel blob put "C:\path\to\photo.jpg" --pathname secret/01.jpg --access private
+   ```
+
+   Use JPEG, PNG, WebP or GIF (convert iPhone HEIC photos first). They show in
+   filename order. Keep the originals outside this project folder.
+3. Under **Settings > Environment Variables**, add `SECRET_QUESTION` and
+   `SECRET_ANSWERS`. Separate accepted answers with `|`, for example
+   `first answer|another spelling`. Capitals, accents, punctuation and extra
+   spaces are ignored.
+4. **Redeploy.** Changes to these variables need a new deployment.
+5. Under **Firewall**, add a rule: request path equals `/api/unlock` and method
+   equals `POST`, action **Rate Limit**, 5 requests per 60 seconds by IP.
+   Publish it.
+
+Pick a question with many possible answers. Anyone who learns the answer can see
+and save the photos. Photo links expire after 10 minutes.
+
+### Run it locally
+
+`npm start` does not run the function. Use `npx vercel env pull` followed by
+`npx vercel dev`.
+
 ## Browser verification
+
+`tests/secret.browser.js` exports `verifySecret(page)`, which mocks the function
+to check the question and gallery. `npm test` checks the function itself.
 
 `tests/envelope.browser.js` exports `verifyEnvelope(page)` for a Playwright
 Page pointed at the running Vite site. It checks centering, hover lift, opening,
