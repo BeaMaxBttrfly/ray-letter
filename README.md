@@ -10,7 +10,7 @@ preferences reveal the greeting and cards without animation.
 - `npm start` starts Vite.
 - `npm run build` type-checks and creates the production site in `dist`.
 - `npm run lint` checks the source.
-- `npm test` checks the secret page's server function.
+- `npm test` checks the secret page's server function and the local photo optimiser.
 
 GitHub Actions runs the tests, lint and build on pull requests and pushes to
 `master`. The browser checks are not included.
@@ -86,6 +86,39 @@ repository is public: never commit the question, answer, photos or tokens.**
 
 Pick a question with many possible answers. Anyone who learns the answer can see
 and save the photos. Photo links expire after 10 minutes.
+
+### Optimise private photos before uploading
+
+Blob serves the uploaded files as-is; displaying a photo smaller does not make
+its download smaller. Run this local command before uploading new photos:
+
+```powershell
+npm run optimise:photos -- "C:\Photos\originals" "C:\Photos\optimised"
+```
+
+Both folders must be **outside this repository**. The input folder must exist,
+and the output folder must be new with an existing parent directory. The command
+does not upload anything or modify originals. It processes JPEG, PNG, WebP, AVIF
+and TIFF files directly inside the input folder (not subfolders). Convert HEIC
+separately; GIFs are skipped and animated or multi-page inputs are rejected.
+
+Copies are WebP at quality 80, with a maximum edge of 1600 pixels, no cropping
+or enlargement, phone orientation applied, and metadata such as GPS removed.
+For example, `01.jpg` or `01.jpg.webp` becomes `01.webp`. Other dots in filenames
+are preserved. If inputs would produce the same filename (ignoring case), the
+command stops before creating the output folder; rename those inputs first.
+Each file's size and the total size before and after conversion are printed.
+Already-compressed images may not get
+smaller; the command warns when a copy is larger or the same size. If processing
+fails, it exits with an error; any copies already created remain in the output
+folder.
+
+Upload the smaller copies to the **private** store under `secret/`. For existing
+photos, check the new copies first, then remove the corresponding old uploads
+from `secret/` to avoid duplicates. Filename order determines gallery order.
+Optimisation runs entirely on your computer, so it adds no Vercel image
+transformation charges. Normal Blob storage and download charges still apply.
+The answer gate and expiring photo links are unchanged.
 
 ### Run it locally
 
